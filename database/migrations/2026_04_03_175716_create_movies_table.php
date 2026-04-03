@@ -7,12 +7,16 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Run the migrations.2026_04_03_175715
      */
     public function up(): void
     {
         Schema::create('movies', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('genre_id')->constrained();
+            $table->string('title');
+            $table->text('description')->nullable();
+            $table->integer('year')->nullable();;
             $table->timestamps();
         });
     }
